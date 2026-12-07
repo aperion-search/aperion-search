@@ -735,9 +735,24 @@ body {
     </div>
 
     <div class="gemini-input-container">
-      <div class="gemini-input-box">
+      <div class="gemini-input-box" style="position: relative;">
+        <!-- Popup for @ connectors -->
+        <div id="at_dropdown" style="display: none; position: absolute; bottom: calc(100% + 12px); left: 0; background: var(--gemini-surface); border: 1px solid var(--gemini-border); border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); width: 280px; max-height: 240px; overflow-y: auto; z-index: 1000; padding: 8px;">
+          <div style="font-size: 0.75rem; font-weight: 700; color: var(--gemini-text-secondary); padding: 6px 12px; text-transform: uppercase;">Connectors</div>
+          <div class="connector-option" data-tag="@web" style="padding: 10px 12px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 0.2s;"><span style="font-size: 1.1rem;">🌐</span><div><div style="font-weight: 600; font-size: 0.9rem;">@web</div><div style="font-size: 0.75rem; color: var(--gemini-text-secondary);">General web search</div></div></div>
+          <div class="connector-option" data-tag="@github" style="padding: 10px 12px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 0.2s;"><span style="font-size: 1.1rem;">💻</span><div><div style="font-weight: 600; font-size: 0.9rem;">@github</div><div style="font-size: 0.75rem; color: var(--gemini-text-secondary);">GitHub code & repositories</div></div></div>
+          <div class="connector-option" data-tag="@wikipedia" style="padding: 10px 12px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 0.2s;"><span style="font-size: 1.1rem;">📖</span><div><div style="font-weight: 600; font-size: 0.9rem;">@wikipedia</div><div style="font-size: 0.75rem; color: var(--gemini-text-secondary);">Wikipedia encyclopedia</div></div></div>
+          <div class="connector-option" data-tag="@arxiv" style="padding: 10px 12px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 0.2s;"><span style="font-size: 1.1rem;">🔬</span><div><div style="font-weight: 600; font-size: 0.9rem;">@arxiv</div><div style="font-size: 0.75rem; color: var(--gemini-text-secondary);">Academic research papers</div></div></div>
+          <div class="connector-option" data-tag="@news" style="padding: 10px 12px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 0.2s;"><span style="font-size: 1.1rem;">📰</span><div><div style="font-weight: 600; font-size: 0.9rem;">@news</div><div style="font-size: 0.75rem; color: var(--gemini-text-secondary);">Live news search</div></div></div>
+          <div class="connector-option" data-tag="@code" style="padding: 10px 12px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 0.2s;"><span style="font-size: 1.1rem;">⚙️</span><div><div style="font-weight: 600; font-size: 0.9rem;">@code</div><div style="font-size: 0.75rem; color: var(--gemini-text-secondary);">Software & IT docs</div></div></div>
+          <div class="connector-option" data-tag="@science" style="padding: 10px 12px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 0.2s;"><span style="font-size: 1.1rem;">🧪</span><div><div style="font-weight: 600; font-size: 0.9rem;">@science</div><div style="font-size: 0.75rem; color: var(--gemini-text-secondary);">Scientific research</div></div></div>
+          <div class="connector-option" data-tag="@images" style="padding: 10px 12px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 0.2s;"><span style="font-size: 1.1rem;">🖼️</span><div><div style="font-weight: 600; font-size: 0.9rem;">@images</div><div style="font-size: 0.75rem; color: var(--gemini-text-secondary);">Image search</div></div></div>
+          <div class="connector-option" data-tag="@videos" style="padding: 10px 12px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 0.2s;"><span style="font-size: 1.1rem;">🎥</span><div><div style="font-weight: 600; font-size: 0.9rem;">@videos</div><div style="font-size: 0.75rem; color: var(--gemini-text-secondary);">Video search</div></div></div>
+          <div class="connector-option" data-tag="@reddit" style="padding: 10px 12px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 0.2s;"><span style="font-size: 1.1rem;">💬</span><div><div style="font-weight: 600; font-size: 0.9rem;">@reddit</div><div style="font-size: 0.75rem; color: var(--gemini-text-secondary);">Social discussions</div></div></div>
+        </div>
+
         <div id="active_file_preview" style="display: none;"></div>
-        <textarea id="user_input" class="gemini-textarea" placeholder="Ask Aperion AI or upload a file..." rows="1"></textarea>
+        <textarea id="user_input" class="gemini-textarea" placeholder="Ask Aperion AI or type @ for connectors..." rows="1"></textarea>
 
         <div class="gemini-input-actions">
           <div class="gemini-action-buttons">
@@ -803,11 +818,46 @@ body {
   sidebarToggleInner.addEventListener('click', toggleSidebar);
   sidebarToggleOuter.addEventListener('click', toggleSidebar);
 
-  // Input validation for send button
+  // Input validation for send button & @ connector dropdown
+  const atDropdown = document.getElementById('at_dropdown');
+
   input.addEventListener('input', function() {
     this.style.height = 'auto';
     this.style.height = Math.min(160, this.scrollHeight) + 'px';
     sendBtn.disabled = !this.value.trim() && !selectedFile;
+
+    const val = this.value;
+    const cursor = this.selectionStart;
+    const lastAtIndex = val.lastIndexOf('@', cursor - 1);
+
+    if (lastAtIndex !== -1 && (lastAtIndex === 0 || /\s/.test(val[lastAtIndex - 1]))) {
+      const queryAfterAt = val.substring(lastAtIndex + 1, cursor);
+      if (!queryAfterAt.includes(' ')) {
+        atDropdown.style.display = 'block';
+        return;
+      }
+    }
+    atDropdown.style.display = 'none';
+  });
+
+  document.querySelectorAll('.connector-option').forEach(opt => {
+    opt.onmouseover = () => opt.style.background = 'var(--gemini-surface-hover)';
+    opt.onmouseout = () => opt.style.background = 'transparent';
+    opt.onclick = () => {
+      const tag = opt.getAttribute('data-tag') + ' ';
+      const cursor = input.selectionStart;
+      const val = input.value;
+      const lastAtIndex = val.lastIndexOf('@', cursor - 1);
+      if (lastAtIndex !== -1) {
+        input.value = val.substring(0, lastAtIndex) + tag + val.substring(cursor);
+        input.selectionStart = input.selectionEnd = lastAtIndex + tag.length;
+      } else {
+        input.value += tag;
+      }
+      atDropdown.style.display = 'none';
+      input.focus();
+      input.dispatchEvent(new Event('input'));
+    };
   });
 
   function formatMarkdown(text) {

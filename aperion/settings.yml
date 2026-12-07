@@ -36,10 +36,6 @@ search:
   # "mwmbl", "naver", "seznam", "sogou", "startpage", "stract", "swisscows", "quark", "qwant", "wikipedia" -
   # leave blank to turn it off by default.
   autocomplete: "duckduckgo"
-  doi_resolvers:
-    oadoi.org: 'https://oadoi.org/'
-    doi.org: 'https://doi.org/'
-  default_doi_resolver: 'oadoi.org'
   # minimun characters to type before autocompleter starts
   autocomplete_min: 4
   # backend for the favicon near URL in search results.
@@ -171,7 +167,6 @@ ui:
 #     - favicon
 #     - safesearch
 #     - method
-#     - doi_resolver
 #     - locale
 #     - theme
 #     - results_on_new_tab
@@ -254,9 +249,6 @@ plugins:
 
   aperion.plugins.hostnames.SXNGPlugin:
     active: true
-
-  aperion.plugins.oa_doi_rewrite.SXNGPlugin:
-    active: false
 
   aperion.plugins.tor_check.SXNGPlugin:
     active: false
@@ -721,3 +713,35 @@ engines:
     timeout: 3.0
     shortcut: conda
     disabled: false
+
+  # Qwant Search
+  - name: qwant
+    engine: qwant
+    shortcut: qw
+    categories: [general, web]
+    timeout: 3.0
+    disabled: false
+    weight: 8
+
+  # Brave Search
+  - name: brave
+    engine: brave
+    shortcut: br
+    categories: [general, web]
+    timeout: 3.0
+    disabled: false
+    weight: 9
+
+  # Open Semantic Search API fallback
+  - name: open semantic search
+    engine: json_engine
+    shortcut: oss
+    categories: general
+    search_url: https://demo.opensemanticsearch.org/search?q={query}&format=json
+    results_query: results
+    url_query: url
+    title_query: title
+    content_query: snippet
+    timeout: 4.0
+    disabled: false
+    weight: 4

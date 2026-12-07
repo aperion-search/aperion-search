@@ -55,9 +55,6 @@ plugins:
   aperion.plugins.hostnames.SXNGPlugin:
     active: true
 
-  aperion.plugins.oa_doi_rewrite.SXNGPlugin:
-    active: false
-
   aperion.plugins.tor_check.SXNGPlugin:
     active: false
 

@@ -25,7 +25,6 @@ from aperion.webutils import VALID_LANGUAGE_CODE
 
 
 COOKIE_MAX_AGE = 60 * 60 * 24 * 365 * 5  # 5 years
-DOI_RESOLVERS = list(settings['doi_resolvers'])
 
 MAP_STR2BOOL: Dict[str, bool] = OrderedDict(
     [
@@ -440,11 +439,6 @@ class Preferences:
             'results_on_new_tab': BooleanSetting(
                 settings['ui']['results_on_new_tab'],
                 locked=is_locked('results_on_new_tab')
-            ),
-           'doi_resolver': MultipleChoiceSetting(
-                [settings.get('search', {}).get('default_doi_resolver', 'oadoi.org')],
-                locked=is_locked('doi_resolver'),
-                choices=DOI_RESOLVERS
             ),
             'simple_style': EnumStringSetting(
                 settings['ui']['theme_args']['simple_style'],

@@ -89,7 +89,6 @@ from aperion.webadapter import (
 from aperion.utils import gen_useragent, dict_subset
 from aperion.version import VERSION_STRING, GIT_URL, GIT_BRANCH
 from aperion.query import RawTextQuery
-from aperion.plugins.oa_doi_rewrite import get_doi_resolver
 from aperion.preferences import (
     Preferences,
     ClientPref,
@@ -360,7 +359,6 @@ def get_client_settings():
         'query_in_title': req_pref.get_value('query_in_title'),
         'safesearch': str(req_pref.get_value('safesearch')),
         'theme': req_pref.get_value('theme'),
-        'doi_resolver': get_doi_resolver(),
     }
 
 
@@ -1159,11 +1157,9 @@ def preferences():
         shortcuts = {y: x for x, y in engine_shortcuts.items()},
         themes = themes,
         plugins_storage = aperion.plugins.STORAGE.info,
-        current_doi_resolver = get_doi_resolver(),
         allowed_plugins = allowed_plugins,
         preferences_url_params = sxng_request.preferences.get_as_url_params(),
         locked_preferences = get_setting("preferences.lock", []),
-        doi_resolvers = get_setting("doi_resolvers", {}),
         # fmt: on
     )
 
@@ -1478,8 +1474,6 @@ def config():
                 'botdetection.ip_limit.link_token': _limiter_cfg.get('botdetection.ip_limit.link_token'),
                 'botdetection.ip_lists.pass_aperion_org': _limiter_cfg.get('botdetection.ip_lists.pass_aperion_org'),
             },
-            'doi_resolvers': list(settings['doi_resolvers'].keys()),
-            'default_doi_resolver': settings['default_doi_resolver'],
             'public_instance': settings['server']['public_instance'],
         }
     )

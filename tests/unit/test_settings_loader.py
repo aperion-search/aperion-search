@@ -40,8 +40,6 @@ class TestDefaultSettings(AperionTestCase):
         self.assertIsInstance(settings['server']['port'], int)
         self.assertIsInstance(settings['server']['bind_address'], str)
         self.assertIsInstance(settings['engines'], list)
-        self.assertIsInstance(settings['doi_resolvers'], dict)
-        self.assertIsInstance(settings['default_doi_resolver'], str)
 
 
 class TestUserSettings(AperionTestCase):
